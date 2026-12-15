@@ -33,9 +33,9 @@ assert len(corr) == len(wh), (len(corr), len(wh))
 words = []
 for (a, b, _), t in zip(wh, corr):
     if t == '+':
-        words[-1][1] = b
+        words[-1][1] = b + 0.35
     else:
-        words.append([a, b, t.replace('_', ' ')])
+        words.append([a + 0.35, b + 0.35, t.replace('_', ' ')])
 # fix: whisper put "Біріншіден" early; nudge known starts
 # ---------------- cuts (source seconds) ----------------
 KEEP = [(0.62, 7.78), (8.12, 19.42), (20.18, 26.36), (27.78, 33.12), (34.0, 40.94),
@@ -58,7 +58,7 @@ for i, (a, b) in enumerate(KEEP):
         e += 0.05
     e = min(e + 0.18, _DUR - 0.05)
     if i == len(KEEP) - 1:
-        e = min(e + 0.35, _DUR - 0.05)
+        e = _DUR - 0.05  # keep the full ending
     st = a + 0.1
     while st > 0.1 and not _quiet(st - 0.25):
         st -= 0.05
