@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FBF8F3">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Қаржы">
+  <title>Жеке қаржы — кіріс пен шығыс бақылауы</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%235E9C76'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='white' font-family='Arial'%3E₸%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Бүйірлік навигация (компьютер) -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">₸</div>
+        <div>
+          <div class="brand-name">Жеке қаржы</div>
+          <div class="brand-sub">Кіріс пен шығыс бақылауы</div>
+        </div>
+      </div>
+      <nav class="side-nav" id="side-nav"></nav>
+      <div class="side-tools">
+        <div class="side-tools-title">Деректер</div>
+        <button class="side-tool" data-action="export">Резервтік көшірме алу</button>
+        <button class="side-tool" data-action="import">Көшірмеден қалпына келтіру</button>
+        <button class="side-tool danger" data-action="reset">Барлық деректерді өшіру</button>
+      </div>
+    </aside>
+
+    <!-- Негізгі бөлім -->
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1 id="page-title">Басты бет</h1>
+          <div class="topbar-date" id="today-label"></div>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn soft-green" data-action="add-income">+ Кіріс</button>
+          <button class="btn soft-red" data-action="add-expense">− Шығыс</button>
+          <button class="icon-btn mobile-only" data-action="menu" aria-label="Мәзір">⋯</button>
+        </div>
+      </header>
+      <section id="view" class="view" aria-live="polite"></section>
+    </main>
+
+    <!-- Төменгі навигация (телефон) -->
+    <nav class="bottom-nav" id="bottom-nav"></nav>
+  </div>
+
+  <div id="modal-root" class="modal-root"></div>
+  <div id="toast-root" class="toast-root"></div>
+  <input type="file" id="import-file" accept="application/json,.json" hidden>
+
+  <script src="app.js"></script>
+</body>
+</html>
