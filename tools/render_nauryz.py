@@ -4,7 +4,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 D = os.path.dirname(os.path.abspath(__file__))
 SRC = f'{D}/v3/src.mp4'
-VF = 'fps=30,delogo=x=58:y=38:w=122:h=40,scale=1080:1920:flags=lanczos'
+VF = "fps=30,delogo=x=58:y=38:w=122:h=40,curves=master='0/0 0.25/0.33 0.5/0.62 0.75/0.85 1/1',eq=saturation=1.08:contrast=1.03,colorbalance=rs=0.02:bs=-0.02,scale=1080:1920:flags=lanczos"
 W, H, FPS = 1080, 1920, 30
 MODE = sys.argv[1] if len(sys.argv) > 1 else 'preview'
 OUT = sys.argv[2] if len(sys.argv) > 2 else f'{D}/out.mp4'
