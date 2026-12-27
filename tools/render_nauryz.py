@@ -76,7 +76,7 @@ for i, (a, b) in enumerate(KEEP):
     st = a + 0.1
     while st > 0.1 and not _quiet(st - 0.25):
         st -= 0.05
-    st = max(st - 0.08, NEW[-1][1] if NEW else 0)
+    st = max(st - 0.28, NEW[-1][1] if NEW else 0)
     NEW.append((round(st, 2), round(e, 2)))
 KEEP = NEW
 END_MAP = {round(b, 2): nb for (a, b), (na, nb) in zip(OLD_KEEP, KEEP)}
