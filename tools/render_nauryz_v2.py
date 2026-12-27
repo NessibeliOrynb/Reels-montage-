@@ -303,11 +303,11 @@ def sub_img(ci, nact, box=False):
     f = F_SUB
     asc, desc = f.getmetrics()
     lh = asc + 2
-    rl = ru_split(RU[ci])
+    rl = []  # Russian subtitles removed at user's request
     ra, rd = F_RU.getmetrics(); rlh = ra + 4
     texts = [' '.join(w[2] for w in l).lower() for l in lines]
     wmax = max([f.getbbox(s)[2] for s in texts] + [F_RU.getbbox(s)[2] for s in rl])
-    hh = lh * len(lines) + 14 + rlh * len(rl) + rd + 10
+    hh = lh * len(lines) + desc + 10 + (14 + rlh * len(rl) if rl else 0)
     im = Image.new('RGBA', (wmax + 10, hh), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     k = 0
@@ -765,8 +765,10 @@ def broll_at(t):
         if a <= t < b:
             ends_at_cut = any(abs(b - kb) < 0.02 for ka, kb in KEEP) or b >= 62
             def render(img, t, a=a, b=b, f=f, cut=ends_at_cut, mode=mode):
-                kin = ease((t - a) / 0.25)
-                kout = 1 if cut else ease((b - t) / 0.25)
+                follows = any(abs(x[1] - a) < 0.02 and x[3] == 'full' for x in BROLL)
+                kin = 1 if (mode == 'full' and follows) else ease((t - a) / 0.25)
+                nxt = any(abs(x[0] - b) < 0.02 for x in BROLL)
+                kout = 1 if (cut or nxt) else ease((b - t) / 0.25)
                 k = min(kin, kout)
                 if mode == 'full':
                     pan = f(t - a)
